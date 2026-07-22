@@ -1,0 +1,14 @@
+[Unit]
+Description=Temporal PDF Pipeline Worker
+After=network.target
+
+[Service]
+Type=simple
+User=mohamed
+WorkingDirectory=/home/mohamed/temporal/apps/pdf-extraction-02-temporal
+ExecStart=/home/mohamed/miniconda3/envs/temporal/bin/python worker.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
